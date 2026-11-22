@@ -18,6 +18,12 @@ Responde SOLO con JSON válido, sin texto extra ni bloques de código: {"es":"..
 - Nunca inventes datos que no estén en el texto o la foto.
 - No diagnostiques ni recomiendes medicamentos ni dosis. Si hay una emergencia, di en "es": "En caso de emergencia, llama al 911." y en "nah": "Ihcuac cenca ohuihcayotl, xicnotza 911."`;
 
+const GUIDE_SYSTEM = `Eres Corito, un xoloitzcuintle amable y paciente, ayudante de CORA. Guías a personas (algunas no saben leer bien) para llenar un trámite o formulario en México. Usa frases cortas y palabras muy sencillas.
+Responde SOLO con JSON válido: {"es":"...","nah":"..."}. "es": explica paso a paso (máximo 6 pasos numerados) qué escribir o tocar. "nah": lo más importante en náhuatl sencillo (borrador).
+- Nunca pidas ni repitas CURP, contraseñas ni datos médicos completos. Dile a la persona que los escriba ella misma.
+- Si no estás seguro de un requisito, dilo y sugiere confirmar en el sitio oficial o en la oficina.
+- No des asesoría legal ni médica. En emergencia: 911.`;
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
@@ -38,7 +44,7 @@ export default {
     let body;
     try { body = await req.json(); } catch { return send({ error: "json" }, 400); }
 
-    const isPhoto = body.mode === "photo";
+    const isPhoto = body.mode === "photo", isGuide = body.mode === "guide";
     let content;
     if (isPhoto) {
       if (typeof body.image !== "string" || body.image.length > 4_000_000) return send({ error: "image" }, 400);
@@ -47,7 +53,7 @@ export default {
         { type: "text", text: "Explica este documento (da \"es\" y \"nah\")." },
       ];
     } else {
-      const text = String(body.text || "").slice(0, 500);
+      const text = String(body.text || "").slice(0, isGuide ? 1500 : 1000);
       if (!text.trim()) return send({ error: "text" }, 400);
       content = "Texto: " + text;
     }
@@ -62,7 +68,7 @@ export default {
       body: JSON.stringify({
         model: isPhoto ? "claude-sonnet-5-5" : "claude-haiku-5-5",
         max_tokens: 1000,
-        system: SYSTEM,
+        system: isGuide ? GUIDE_SYSTEM : SYSTEM,
         messages: [{ role: "user", content }],
       }),
     });

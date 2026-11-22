@@ -1,11 +1,11 @@
 // Service worker de CORA: guarda la app y los audios para usarla sin internet.
 // Al agregar audios nuevos, súbelos a la carpeta audio/nah/, anótalos en AUDIOS
 // y cambia la versión (CACHE) para que los teléfonos descarguen la actualización.
-const CACHE = "cora-v33";
+const CACHE = "cora-v70";
 const AUDIOS = [
   // "audio/nah/duele-cabeza.mp3",
 ];
-const BASE = ["./", "index.html", "manifest.json", "icon.svg"];
+const BASE = ["./", "index.html", "nah-servicios.js", "manifest.json", "icon.svg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll([...BASE, ...AUDIOS])).then(() => self.skipWaiting()));
