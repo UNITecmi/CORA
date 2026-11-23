@@ -8,13 +8,19 @@ window.NAH_TRAM = {
     t:"CURP",
     sum:"Inin tlapohualli monequi ipan miac amatl. Amo monequi tlaxtlahuiz.",
     lleva:["Motocaitl, tonalli tlacatiliztli ihuan campa otlacat","Motlacatiliztli amatl, tla monequi ticpatlaz"],
-    pasos:["Xicalaqui ipan gob.mx/curp ica mocelular.","Xicpepena: xictlachia noso xicquixti mo-CURP. Xicihcuilo motocaitl, tonalli ihuan campa otlacat.","Xicquixti in PDF, xicpia noso xicchihua ce amatl.","Tla oncah tlahtlacolli ipan motocaitl, xiauh ipan Registro Civil ica motlacatiliztli amatl, ic ticpatlaz."]
+    pasos:["Xicalaqui ipan gob.mx/curp ica mocelular.","Tla ticmati mo-CURP, xicihcuilo. Tla amo ticmati, xictoca “Datos Personales”.","Xicihcuilo motocaitl, tahtli itocayo, nantli itocayo, tonalli tlacatiliztli, campa otlacat ihuan oquichtli noso cihuatl. Niman xictoca “Buscar”.","Xictlachia tla cualli mo-datos ihuan xictoca “Descargar pdf”. Xicpia in PDF tlen mo-CURP noso xicchihua ce amatl.","Tla oncah tlahtlacolli ipan motocaitl, xiauh ipan Registro Civil ica motlacatiliztli amatl, ic ticpatlaz."]
+  },
+  sesion:{
+    t:"Xicalaqui ipan Llave MX",
+    sum:"Inin tlamantli mitzmachtia quen ticalaquiz ipan mo-cuenta Llave MX ic tiquitta trámites tlen Gobierno de México ipan internet. Tla amo ticpia cuenta, achtopa xicchihua ica in tlamantli ic tlamantli Llave MX.",
+    lleva:["Mo-telefono noso mo-correo (inin mo-tocaitl)", "Mo-contraseña ipan Llave MX", "Mo-celular noso mo-correo ic ticcuiz in código"],
+    pasos:["Xicalaqui ipan llave.gob.mx (noso xictoca “Iniciar sesión” ipan tlaixpan tlen motrámite). Tla ticpia mo-Llave MX, xicihcuilo mo-telefono noso correo ihuan mo-contraseña, ihuan xictoca “Log In”. Tla amo ticpia, xictoca “Create Account” (tlani) ihuan xicchihua ica in tlamantli ic tlamantli Llave MX. In tlaixpan huelitiz ipan inglés.", "Xicpepena campa ticnequi ticcuiz mo-código: correo electrónico noso SMS (tlahtolli ipan mo-celular). Niman xictoca in casilla “I’m not a robot” ihuan xictoca “Enviar código”.", "Mitzmacazqueh ce código ica 6 tlapohualli, ipan correo noso SMS, quen otiquipepen. Xicihcuilo ipan in cuadros ihuan xictoca “Verificar”. Tla amo hualla, xicchia ma tlami in tlapohualli ihuan xictlatlani occepa.", "Tla ticitta mo-perfil ipan Llave MX, ye otialaquic.", "Ic ticchihuaz ce trámite, xictoca “Trámites”, ipan in tlacpac. Tla ticmati in tlaixpan tlen motrámite (ipan acta: gob.mx/actas), huelitiz xihualla occepa ipan."]
   },
   acta:{
     t:"Tlacatiliztli amatl",
     sum:"Inin amatl quihtoa quen timitzmati. Monequi ipan tlamachtiloyan, INE ihuan pahtiliztli.",
-    lleva:["Mo-CURP noso motlahtol ipan registro","Notoca amatl, tla tiyauh ipan tlahtocacalli"],
-    pasos:["Xicalaqui ipan gob.mx/actas ihuan xictemo motlacatiliztli amatl ica mo-CURP noso motocaitl.","Xictlachia tla cualli motocaitl, tahtli itocayo, nantli itocayo ihuan tonalli.","Xicquixti noso xicchihua in amatl tlen cenca melahuac. Tlaxtlahuiliztli amo ce ipan nochi tlalli.","Tla amo ticahci, xiauh ipan Registro Civil ipan motlal."]
+    lleva:["Mo-cuenta ipan Llave MX","Mo-CURP noso in tlahtolli ipan tlacatiliztli amatl: motocaitl, tonalli ihuan campa otitlacat","Tlaxtlahuiliztli ipan internet","Notoca amatl, tla tiyauh ipan tlahtocacalli"],
+    pasos:["Xicalaqui ipan gob.mx/actas.", "Xictoca “Iniciar sesión” (Llave MX), ipan in tlacpac, ihuan xicalaqui. Tla amo ticmati quen, xiquitta in tlamantli ic tlamantli ic iniciar sesión. Tla amo ticpia mo-Llave MX, achtopa xicchihua ica in tlamantli ic tlamantli Llave MX.", "Xihualla occepa ipan gob.mx/actas, xicpepena “Acta de nacimiento en línea” ihuan xictoca “Ver detalle”.", "Xictlachia in tlen monequi ihuan in tlamantli (ipan “Tlen tiquitquiz”). Niman xictoca “Iniciar trámite”.", "Mitztlatlanizqueh ic xicnextia ca tlacatl ti. Xictoca in casilla “I am human”.", "Xictemo motlacatiliztli amatl ica mo-CURP noso motocaitl.", "Xictlachia tla cualli motocaitl, tahtli itocayo, nantli itocayo ihuan tonalli.", "Xicquixti noso xicchihua in amatl tlen cenca melahuac. Tlaxtlahuiliztli amo ce ipan nochi tlalli.", "Tla amo ticahci, xiauh ipan Registro Civil ipan motlal."]
   },
   reg:{
     t:"Xicihcuilo ce conetl",
@@ -68,6 +74,6 @@ window.NAH_TRAM = {
     t:"Llave MX (cuenta tlen gobierno)",
     sum:"Inin cuenta amo tlaxtlahuiloh. Ica ce tocaitl ihuan contraseña tiquitta miac trámites tlen Gobierno de México ipan internet. Cequintin trámites ihuan becas quitlatlani. Amo monequi ipan trámites tlen tiyauh ipan oficina.",
     lleva:["Mo-CURP tlen cualli","Ce celular ica tlapohualli tlen oncah","Ce correo tlen ticchihua","Mo-código postal ihuan colonia campa tinemi"],
-    pasos:["Crear in cuenta amo tlaxtlahuiloh. Amo xictlaxtlahua aquin.","Xicalaqui ipan llave.gob.mx ihuan xicpohua “Crear cuenta”.","Xicihcuilo mo-CURP ihuan xictlali in cuadro “No soy un robot”.","Xictlachia tla cualli mo-datos. Xicchihua mo-código postal, colonia noso calpolli ihuan campa tinemi.","Xicihcuilo mo-celular ihuan mo-correo. Mitzhuicaz ce código ic ticmelahuaz cecen.","Xicchihua ce contraseña ica 8 letras noso tlapohualli, ica ce letra huei, ce letra tepiton ihuan ce tlapohualli. Xicihcuilo ipan ce cualli tlalli ihuan amo xicmaca occe.","Xicpia mo-usuario ihuan contraseña. Tla ticpia cuenta, amo xicchihua occe: ce cuenta ica ce tlacatl. Xicpehua in opción ic ticcuepaz."]
+    pasos:["Crear in cuenta amo tlaxtlahuiloh. Amo xictlaxtlahua aquin.","Xicalaqui ipan llave.gob.mx ihuan xicpohua “Crear cuenta”.","Xicihcuilo mo-CURP. Xictlali in cuadro “Términos y Condiciones” ihuan in cuadro “No soy un robot”.","Xictlachia tla cualli mo-datos. Xicchihua mo-código postal, colonia noso calpolli ihuan campa tinemi.","Xicihcuilo mo-celular ihuan mo-correo. Mitzhuicaz ce código ic ticmelahuaz cecen.","Xicchihua ce contraseña ica 8 letras noso tlapohualli, ica ce letra huei, ce letra tepiton ihuan ce tlapohualli. Xicihcuilo ipan ce cualli tlalli ihuan amo xicmaca occe.","Xicpia mo-usuario ihuan contraseña. Tla ticpia cuenta, amo xicchihua occe: ce cuenta ica ce tlacatl. Xicpehua in opción ic ticcuepaz."]
   }
 };

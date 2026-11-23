@@ -140,6 +140,23 @@ body.nonav #gwrap{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 #listen{min-height:64px;padding:0 22px;border-radius:32px;border:0;background:var(--terra);color:#fff;font-size:20px;font-weight:800;display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);font-family:inherit;cursor:pointer}
 #listenI{font-size:28px;line-height:1}
 .chip:has(.k2){white-space:normal;line-height:1.2;padding:10px 8px}
+#welcome,#intro{position:relative}
+.topBack{position:absolute;top:0;left:0;z-index:3}
+.tcd{display:flex;justify-content:center;gap:8px;margin:6px 0 2px}.tcd i{width:10px;height:10px;border-radius:50%;background:var(--line)}.tcd i{width:14px;height:14px}.tcd i.dn{background:var(--green)}.tcd i.on{outline:3px solid var(--teal);outline-offset:2px}
+.stcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;touch-action:pan-y}
+.stcard.done{background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:var(--green)}
+.stH{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-weight:800;font-size:17px;color:var(--terra)}
+.stH .sp{flex:none;border:0;background:var(--teal);color:#fff;border-radius:12px;width:44px;height:44px;font-size:18px}
+.stX{font-size:18px;font-weight:700;line-height:1.35}.stX small{display:block;color:var(--teal);font-weight:700;font-size:14px;margin-top:6px}
+.stcard .mkf{margin-top:12px}
+.stNav{display:flex;gap:8px;margin-top:12px}.stNav .chip{flex:0 0 64px;min-height:56px;font-size:22px;padding:0}.stNav .chip[disabled]{opacity:.3}
+.stNav .tool{flex:1;min-height:56px;border-radius:28px;flex-direction:row;justify-content:center;align-items:center;font-size:18px}
+#imgZ{position:fixed;inset:0;z-index:200;background:rgba(8,20,24,.96);display:none;flex-direction:column}
+#imgZ .zb{display:flex;gap:10px;justify-content:flex-end;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 10px}
+#imgZ .zb button{min-width:56px;height:52px;border-radius:26px;background:#fff;color:#12303a;font-size:24px;font-weight:800;padding:0 18px;border:0}
+#imgZ .zs{flex:1;overflow:auto;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+#imgZ img{display:block;width:100%;max-width:none;margin:0 auto;background:#fff}
+#cMic.rec{background:var(--terra);color:#fff;border-color:var(--terra)}
 .k2{display:block;font-size:12px;font-weight:600;opacity:.85;line-height:1.2;margin-top:2px}
 #listen.stop{min-height:88px;padding:0 34px;border-radius:44px;font-size:28px;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.38)}
 #listen.stop #listenI{font-size:42px}
@@ -366,7 +383,7 @@ html[data-lang=nah] #tcard #tbar #tskip,html[data-lang=nah] #tcard #tbar #tliste
   <label class="tool t2" style="min-height:90px;flex-direction:row;align-items:center"><i>📷</i>Tomar foto de un documento<input type="file" accept="image/*" capture="environment" id="cam" hidden></label>
   <div style="overflow:auto;margin-top:12px"><img id="shot" class="hide" alt="Foto del documento" style="width:100%;border-radius:16px"></div>
   <button class="chip" id="aiPhoto" style="width:100%;margin-top:12px;font-size:18px"></button>
-  <button class="chip" id="ocr" style="width:100%;margin-top:10px;font-size:17px">🔎 Leer el texto de la foto (OCR)</button>
+  <button class="chip" id="ocr" style="width:100%;margin-top:10px;font-size:17px">🔎 Leer el texto de la foto</button>
   <div id="ocrOut"></div>
   <div id="aiOut"></div>
   <p class="note">Toca la foto para ampliarla.</p>
@@ -393,6 +410,7 @@ html[data-lang=nah] #tcard #tbar #tskip,html[data-lang=nah] #tcard #tbar #tliste
   <p class="note" style="margin-top:18px">Después puedes cambiarlo en Ajustes.<br><span style="font-size:13px">Xiquixcahua: Tlatlalilli.</span></p>
 </section>
 <section id="welcome" class="hide" style="text-align:center">
+  <button class="back topBack" id="wBack" aria-label="Cambiar idioma">←</button>
   <img class="logo" alt="CORA" style="height:130px;margin-top:6px">
   <p style="margin:8px 0 0;color:var(--teal);font-weight:800;line-height:1.35">Comunicación · Orientación<br>Respeto · Autonomía</p>
   <h2 style="margin:16px 0 6px;font-size:21px">Tu voz, tu idioma,<br>tu autonomía.</h2>
@@ -582,7 +600,7 @@ const UI = {
   n_phr:"Toca la frase para mostrarla en letra grande. Toca 🔊 para escucharla.",
   n_tra:"Lista de apoyo. Confirma requisitos con la clínica o en fuentes oficiales. CORA no diagnostica ni sustituye al personal de salud.",
   n_voc:"Toca una palabra para escucharla y verla en letra grande.",
-  n_cam:"Toca la foto para ampliarla. Con IA puedes leerla y traducirla (necesita internet).",n_cam0:"Toca la foto para ampliarla. Con el botón de OCR puedes leer su texto.",
+  n_cam:"Toca la foto para ampliarla. Con IA puedes leerla y traducirla (necesita internet).",n_cam0:"Toca la foto para ampliarla. Con el botón de leer texto puedes leerla.",
   n_asi:"El micrófono necesita internet en la mayoría de teléfonos. Sin conexión, escribe tu mensaje.",
   n_les:"Palabras en borrador: pueden cambiar cuando las valide un hablante.",
   offline:"Sin internet: CORA sigue funcionando con el contenido guardado.",
@@ -1308,16 +1326,20 @@ mk("info", hd("Información de CORA","help") + `<div style="text-align:center;ma
 const TRAM = [
  {id:"curp", ic:"🆔", t:"CURP", sum:"Clave que se pide en casi todos los trámites. Es gratuita.",
   lleva:["Tus datos personales (nombre, fecha y estado de nacimiento)","Tu acta de nacimiento, si hay que corregir algo"],
-  pasos:["Entra a gob.mx/curp desde tu celular.","Elige consultar o descargar tu CURP y captura tus datos.","Descarga el PDF y guárdalo o imprímelo.","Si hay errores en tus datos, acude al Registro Civil con tu acta de nacimiento para corregirlos."],
+  pasos:["Entra a gob.mx/curp desde tu celular.","Si ya conoces tu CURP, escríbela en el recuadro. Si no la conoces, toca la opción “Datos Personales”.","Llena tus datos: nombre(s), primer apellido, segundo apellido (si lo tienes), día, mes y año de nacimiento, sexo y estado donde naciste. Después toca “Buscar”.","Revisa que tus datos estén bien y toca “Descargar pdf”. Guarda el PDF de tu CURP o imprímelo.","Si hay errores en tus datos, acude al Registro Civil con tu acta de nacimiento para corregirlos."],
   url:"https://www.gob.mx/curp/", buscar:"Registro Civil"},
  {id:"llave", ic:"🔑", t:"Llave MX (cuenta del gobierno)", sum:"Es tu cuenta gratuita para hacer trámites del Gobierno de México por internet, con un solo usuario y contraseña. Algunos trámites y becas ya la piden. Si haces el trámite en persona, pregunta en la ventanilla si la necesitas.",
   lleva:["Tu CURP vigente","Un celular con número activo","Un correo electrónico que uses","Tu código postal y la colonia donde vives"],
-  pasos:["Crear la cuenta es gratis. No pagues a nadie por hacerla.","Entra a llave.gob.mx y toca “Crear cuenta”.","Escribe tu CURP y marca la casilla “No soy un robot”.","Revisa que tus datos salgan bien. Agrega tu código postal, tu colonia o comunidad y tu domicilio.","Escribe tu número de celular y tu correo. Te llegará un código para confirmar cada uno.","Crea una contraseña de al menos 8 caracteres, con una mayúscula, una minúscula y un número. Anótala en un lugar seguro y no la compartas.","Guarda tu usuario y tu contraseña. Si ya tienes cuenta, no crees otra: la cuenta es única para cada persona; usa la opción de recuperar acceso."],
+  pasos:["Crear la cuenta es gratis. No pagues a nadie por hacerla.","Entra a llave.gob.mx y toca “Crear cuenta”.","Escribe tu CURP. Marca la casilla de términos y condiciones y la de “No soy un robot”.","Revisa que tus datos salgan bien. Agrega tu código postal, tu colonia o comunidad y tu domicilio.","Escribe tu número de celular y tu correo. Te llegará un código para confirmar cada uno.","Crea una contraseña de al menos 8 caracteres, con una mayúscula, una minúscula y un número. Anótala en un lugar seguro y no la compartas.","Guarda tu usuario y tu contraseña. Si ya tienes cuenta, no crees otra: la cuenta es única para cada persona; usa la opción de recuperar acceso."],
   url:"https://www.llave.gob.mx", urlLabel:"🔗 Crear mi Llave MX", buscar:"Módulo de Atención Ciudadana"},
+ {id:"sesion", ic:"🔓", t:"Iniciar sesión en Llave MX", sum:"Así entras a tu cuenta de Llave MX para hacer trámites del Gobierno de México por internet. Si todavía no tienes cuenta, primero créala con la guía de Llave MX.",
+  lleva:["Tu teléfono o tu correo (es tu usuario)", "Tu contraseña de Llave MX", "Tu celular o tu correo a la mano, para recibir un código de verificación"],
+  pasos:["Entra a la página llave.gob.mx (o toca “Iniciar sesión” en el sitio de tu trámite). Si ya tienes tu Llave MX, escribe tu teléfono o correo y tu contraseña, y toca “Log In” (“Iniciar sesión”). Si todavía no la tienes, regístrate: toca “Create Account” (“Crear cuenta”), abajo, y sigue nuestra guía de Llave MX. La página puede verse en inglés.", "Elige dónde quieres recibir tu código de verificación: por correo electrónico o por SMS (mensaje al celular). Luego toca la casilla “I’m not a robot” (“No soy un robot”) y toca “Enviar código”.", "Te llegará un código de 6 dígitos, por correo o por mensaje de texto (SMS), según lo que elegiste. Escríbelo en los recuadros y toca “Verificar”. Si no te llega, espera a que termine el contador para pedir que te lo reenvíen.", "Cuando veas tu perfil de Llave MX, ya iniciaste sesión.", "Para realizar un trámite, toca “Trámites”, arriba, en el menú. Si ya sabes la dirección del trámite (para el acta: gob.mx/actas), también puedes regresar a ella."],
+  url:"https://www.llave.gob.mx", urlLabel:"🔗 Ir a Llave MX", guias:{0:"llave"}, buscar:"Módulo de Atención Ciudadana"},
  {id:"acta", ic:"📜", t:"Acta de nacimiento", sum:"Documento que prueba tu identidad. Se usa para la escuela, la INE y servicios de salud.",
-  lleva:["Tu CURP o los datos de tu registro","Identificación, si vas en persona"],
-  pasos:["Entra a gob.mx/actas y busca tu acta con tu CURP o tus datos.","Revisa que nombres, apellidos y fecha estén correctos.","Descarga o imprime la copia certificada. El costo depende de cada estado.","Si no la encuentras, acude al Registro Civil de tu estado."],
-  url:"https://www.gob.mx/actas", buscar:"Registro Civil"},
+  lleva:["Una cuenta de Llave MX (si no tienes, la creas en el trámite)","Tu CURP o los datos del acta de nacimiento (nombre completo, fecha y lugar de nacimiento) de la persona registrada","Forma de pago en línea (el costo es diferente en cada estado)","Identificación, si vas en persona al Registro Civil"],
+  pasos:["Entra al sitio gob.mx/actas (Plataforma Nacional del Registro Civil).", "Toca “Iniciar sesión” (Llave MX), arriba a la derecha, e inicia sesión. Si no sabes cómo, abre la guía para iniciar sesión. Si todavía no tienes tu Llave MX, primero créala con la guía de Llave MX.", "Regresa a gob.mx/actas, elige “Acta de nacimiento en línea” y toca el botón “Ver detalle”.", "Aquí ves los requisitos y los pasos del trámite (son los mismos de “Qué llevar”, arriba). Cuando estés listo, toca “Iniciar trámite”.", "Te pedirán comprobar que eres una persona en llave.gob.mx. Toca la casilla “I am human” (“Soy humano”).", "Busca tu acta con tu CURP o tus datos.", "Revisa que nombres, apellidos y fecha estén correctos.", "Descarga o imprime la copia certificada. El costo depende de cada estado.", "Si no la encuentras, acude al Registro Civil de tu estado."],
+  url:"https://www.gob.mx/actas", guias:{1:["sesion","llave"]}, buscar:"Registro Civil"},
  {id:"reg", ic:"👶", t:"Registrar a un hijo o hija", sum:"El registro de nacimiento y la primera copia certificada son gratuitos.",
   lleva:["Certificado de nacimiento (te lo da el hospital, clínica o partera)","Identificación de la mamá y del papá","Actas de nacimiento de los padres","Testigos, si tu Registro Civil los pide"],
   pasos:["Pide el certificado de nacimiento en el lugar donde nació el bebé.","Reúne los documentos de los padres.","Acude al Registro Civil.","Revisa que el nombre quede bien escrito y pide tu copia."],
@@ -1411,6 +1433,19 @@ function tramGuide(T, R){
   paint();
 }
 let tramBack = "asesoria";
+function zoomImg(src, alt){
+  let z = $("#imgZ");
+  if (!z) { z = document.createElement("div"); z.id = "imgZ"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", "Foto ampliada");
+    z.innerHTML = '<div class="zb"><button id="zM" aria-label="Alejar">−</button><button id="zP" aria-label="Acercar">+</button><button id="zX" aria-label="Cerrar">✕ Cerrar</button></div><div class="zs"><img alt=""></div>';
+    document.body.appendChild(z); }
+  const im = z.querySelector("img"), sc = z.querySelector(".zs"); let w = 100;
+  const set = v => { w = Math.max(100, Math.min(400, v)); im.style.width = w + "%"; };
+  const close = () => { z.style.display = "none"; document.removeEventListener("keydown", esc); };
+  const esc = e => { if (e.key === "Escape") close(); };
+  im.src = src; im.alt = alt || ""; set(100); sc.scrollTop = 0; sc.scrollLeft = 0; z.style.display = "flex"; document.addEventListener("keydown", esc);
+  z.querySelector("#zP").onclick = () => set(w + 50); z.querySelector("#zM").onclick = () => set(w - 50); z.querySelector("#zX").onclick = close;
+  im.onclick = () => set(w >= 200 ? 100 : 250);
+}
 function openTram(id, back){
   tramBack = back || (SALUD_IDS.includes(id) ? "salud" : "asesoria");
   const T = TRAM.find(x => x.id === id), NT = NTR(id), all = jget("cora-tram", {}), d = all[id] || [], TNC = jget("cora-tnah", {});
@@ -1418,31 +1453,45 @@ function openTram(id, back){
   $("#tram").innerHTML = hd(T.t + (NT.t ? `<small class="nh" style="font-size:15px">${NT.t}</small>` : ""), tramBack) +
     `<div class="set"><div style="font-size:54px;text-align:center">${T.ic}</div><p style="margin:6px 0 0">${T.sum}</p>${NT.sum ? `<p class="nh" style="margin:8px 0 0;font-size:14px">${NT.sum}</p>` : ""}</div>` +
     `<h2 style="text-align:left">🎒 Qué llevar <small class="nh" style="display:inline">· Tlen tiquitquiz</small></h2><div class="dl">${T.lleva.map((x,i) => `<div><b>${docIco(x)}</b><span>${x}${NT.lleva && NT.lleva[i] ? `<small class="nh">${NT.lleva[i]}</small>` : ""}</span></div>`).join("")}</div>` +
-    `<h2 style="text-align:left">🖼️ Así se ve <small class="nh" style="display:inline">· Quenin cuitlahuia</small></h2><div id="tReal" style="overflow:auto;margin-bottom:8px"><img class="mkf" src="img/tramites/${T.id}.png" alt="Pantalla real de ${T.t}" onerror="this.parentNode.remove()"><p class="note" style="margin:4px 0">Pantalla real del sitio.</p></div><div id="tMock" style="overflow:auto">${mockSVG(T, -1)}</div><p class="note" style="margin:6px 0">Dibujo de referencia: la página real puede verse un poco distinta.</p>` +
-    `<button class="tool t1" id="tGuide" style="width:100%;min-height:56px;border-radius:30px;justify-content:center;align-items:center;font-size:18px;margin-top:6px">🤖 Corito me guía a llenarlo</button><div id="tGuideBox"></div>` +
-    `<h2 style="text-align:left">👣 Paso a paso <small class="nh" style="display:inline">· Tlamantli ic tlamantli</small> <span id="tpc"></span></h2><div class="bar" style="margin-bottom:18px"><div id="tpb"></div></div>` +
-    T.pasos.map((p,i) => `<div class="stp ${d.includes(i) ? "done" : ""}" data-s="${i}" role="button" tabindex="0" aria-label="Paso ${i+1}"><div class="si">${stepIco(p)}<span class="sn">${i+1}</span></div><div class="sx">${p}${nhS(i) ? `<small>${nhS(i)}</small>` : ""}</div><button class="sp" data-p="${i}" aria-label="Escuchar">🔊</button></div>`).join("") +
-    `<p class="note" style="margin-top:0">Toca un paso para marcarlo como hecho ✓.</p>` +
+    `<button class="chip" id="tCam" style="width:100%;margin-bottom:12px">📷 Tomar foto de mi formulario</button>` +
+    `<h2 style="text-align:left">👣 Paso a paso <small class="nh" style="display:inline">· Tlamantli ic tlamantli</small> <span id="tpc"></span></h2><div class="bar" style="margin-bottom:12px"><div id="tpb"></div></div><div id="stC"></div><div class="stNav"><button class="chip" id="stP" aria-label="Paso anterior">◀</button><button class="tool t2" id="stD">✓ Hecho</button><button class="chip" id="stN" aria-label="Paso siguiente">▶</button></div><div class="tcd" id="stDots"></div>` +
+    `<p class="note" style="margin:6px 0 0">Desliza o usa ◀ ▶ para cambiar de paso. Toca “Hecho” cuando termines un paso.</p>` +
     `<button class="tool t2" id="tUrl" style="width:100%;min-height:50px;border-radius:30px;justify-content:center;align-items:center;font-size:17px;margin-top:8px">${T.urlLabel || "🔗 Sitio oficial"}</button>` +
     (T.url2 ? `<button class="chip" id="tUrl2" style="width:100%;margin-top:10px;white-space:normal">${T.url2Label}</button>` : "") +
     `<button class="chip" id="tPl" style="width:100%;margin-top:10px;white-space:normal">📍 Buscar lugar cercano</button><button class="chip" id="tReset" style="width:100%;margin-top:10px">↺ Empezar de nuevo</button><button class="chip hide" id="tNah" style="width:100%;margin-top:10px">🌐 Traducir pasos con IA (borrador)</button><p class="note">Los textos en náhuatl son borradores sin validar. Requisitos, costos y horarios pueden variar por estado o cambiar. Confirma antes de ir.</p>`;
-  const R = $("#tram"), paint = () => { const c = R.querySelectorAll(".stp.done").length; $("#tpc").textContent = c + "/" + T.pasos.length; $("#tpb").style.width = Math.round(c / T.pasos.length * 100) + "%"; };
-  const save = () => { all[id] = [...R.querySelectorAll(".stp.done")].map(x => +x.dataset.s); jset("cora-tram", all); paint(); };
-  R.querySelectorAll(".stp").forEach(el => { const tog = () => { el.classList.toggle("done"); save(); };
-    el.onclick = e => { if (!e.target.closest(".sp")) tog(); }; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } }; });
-  R.querySelectorAll(".sp").forEach(b => b.onclick = e => { e.stopPropagation(); say(T.pasos[+b.dataset.p]); });
-  $("#tReset").onclick = () => { R.querySelectorAll(".stp").forEach(x => x.classList.remove("done")); save(); };
+  const R = $("#tram"), n = T.pasos.length, done = new Set(d.filter(x => x >= 0 && x < n)), imgs = {};
+  let cur = 0; { const f = T.pasos.findIndex((_, i) => !done.has(i)); cur = f < 0 ? 0 : f; }
+  const render = () => {
+    const p = T.pasos[cur];
+    $("#tpc").textContent = done.size + "/" + n; $("#tpb").style.width = Math.round(done.size / n * 100) + "%";
+    $("#stC").innerHTML = `<div class="stcard ${done.has(cur) ? "done" : ""}" role="group" aria-label="Paso ${cur+1}"><div class="stH"><span>${stepIco(p)} Paso ${cur+1} de ${n}</span><button class="sp" id="stSp" aria-label="Escuchar">🔊</button></div><div class="stX">${lang === "nah" && nhS(cur) ? `${nhS(cur)}<small style="color:var(--mute)">${p}</small>` : `${p}${nhS(cur) ? `<small>${nhS(cur)}</small>` : ""}`}</div>${imgs[cur] ? `<img class="mkf" src="${imgs[cur]}" alt="Foto del paso ${cur+1}"><p class="note" style="margin:6px 0 0">Foto de la página real. Puede verse un poco distinta.</p><button class="chip" id="stZ" style="width:100%;margin-top:8px">🔍 Ampliar foto</button>` : ""}</div>`;
+    $("#stSp").onclick = () => say(p);
+    if (T.guias && T.guias[cur]) [].concat(T.guias[cur]).forEach(gId => { const gT = TRAM.find(x => x.id === gId);
+      if (gT) { const b = document.createElement("button"); b.className = "chip"; b.style.cssText = "width:100%;margin-top:10px;white-space:normal";
+        b.textContent = gT.ic + " " + (lang === "nah" ? "Tlamantli ic tlamantli · " : "Abrir la guía: ") + gT.t; b.onclick = () => openTram(gId, tramBack); $("#stC .stcard").appendChild(b); } });
+    { const im = $("#stC img"); if (im) { im.style.cursor = "zoom-in"; im.onclick = $("#stZ").onclick = () => zoomImg(im.src, im.alt); } }
+    $("#stP").disabled = cur === 0; $("#stN").disabled = cur === n - 1;
+    $("#stD").textContent = done.has(cur) ? "↩ Desmarcar" : "✓ Hecho";
+    $("#stDots").innerHTML = T.pasos.map((_, i) => `<i data-k="${i}" class="${done.has(i) ? "dn " : ""}${i === cur ? "on" : ""}"></i>`).join("");
+    $("#stDots").querySelectorAll("i").forEach(i => i.onclick = () => { cur = +i.dataset.k; render(); });
+  };
+  const save = () => { all[id] = [...done].sort((x, y) => x - y); jset("cora-tram", all); render(); };
+  const prev = () => { if (cur > 0) { cur--; render(); } }, next = () => { if (cur < n - 1) { cur++; render(); } };
+  $("#stP").onclick = prev; $("#stN").onclick = next;
+  $("#stD").onclick = () => { if (done.has(cur)) done.delete(cur); else { done.add(cur); if (cur < n - 1) cur++; } save(); };
+  { let x0 = null; const sw = $("#stC");
+    sw.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
+    sw.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) (dx < 0 ? next : prev)(); }, {passive:true});
+    const stc = sw; T.pasos.forEach((_, i) => { const im = new Image(), src = `img/tramites/${T.id}-${i+1}.png`; im.onload = () => { imgs[i] = src; if (stc.isConnected && $("#stC") === stc) render(); }; im.src = src; }); }
+  $("#tReset").onclick = () => { done.clear(); cur = 0; save(); };
   $("#tram .back").onclick = () => show(tramBack);
-  $("#tGuide").onclick = () => { tramGuide(T, R); $("#tGuideBox").scrollIntoView({behavior:"smooth", block:"center"}); const ex = $("#tAsk"); if (!ex) $("#tGuideBox").insertAdjacentHTML("afterend", `<div id="tAsk" class="set"><b>¿Tienes una duda?</b><textarea class="q" id="tQ" rows="3" style="min-height:90px;margin-top:8px" placeholder="Escribe aquí qué no entiendes de este formulario"></textarea><button class="chip" id="tQgo" style="width:100%;margin-top:8px">🤖 Preguntar a Corito</button><button class="chip" id="tCam" style="width:100%;margin-top:8px">📷 Tomar foto de mi formulario</button><div id="tAns"></div></div>`),
-    $("#tCam").onclick = () => show("camera"),
-    $("#tQgo").onclick = async () => { const q = $("#tQ").value.trim(); if (!q) return toast(t("typefirst")); if (!aiOn()) return toast(t("ainocfg")); $("#tAns").innerHTML = `<p class="note">${t("wait")}</p>`;
-      const r = await askAI({mode:"guide", text:("Trámite: " + T.t + ". Duda: " + q).slice(0,1500)}); $("#tAns").innerHTML = ""; if (r) showAI($("#tAns"), r); }; };
+  $("#tCam").onclick = () => show("camera");
   $("#tUrl").onclick = () => window.open(T.url, "_blank", "noopener"); if (T.url2) $("#tUrl2").onclick = () => window.open(T.url2, "_blank", "noopener");
   $("#tPl").onclick = () => openMaps(T.buscar);
-  paint();
+  render();
   if (aiOn()) { $("#tNah").classList.remove("hide"); $("#tNah").onclick = async () => { toast("Traduciendo… (borrador, sin validar)");
     for (let i = 0; i < T.pasos.length; i++) { const k = id + ":" + i; if (!TNC[k]) { const r = await askAI({mode:"translate", text:T.pasos[i]}); if (r && r.nah) { TNC[k] = r.nah; jset("cora-tnah", TNC); } }
-      const sx = R.querySelectorAll(".stp .sx")[i]; if (TNC[k] && sx && !sx.querySelector("small")) sx.insertAdjacentHTML("beforeend", `<small>${TNC[k]}</small>`); } }; }
+      if (TNC[k]) render(); } }; }
   show("tram");
 }
 mk("lugares", hd("Lugares cercanos","serv") + `<p class="note" style="text-align:left">Busca dónde hacer tus trámites cerca de ti. Los botones abren el mapa de tu teléfono.</p>
@@ -1964,7 +2013,7 @@ addEventListener("pointerdown", () => { GUIDE.touched = true; }, {capture:true, 
 /* Tocar una vez = escuchar; tocar otra vez = abrir */
 document.addEventListener("click", e => {
   if (!S.a.nav) return;
-  if (e.target.closest("#gwrap,#tour") || (e.target.closest("#big") && !e.target.closest("#bigClose")) || e.target.matches("input.inp,textarea,select")) return;
+  if (e.target.closest("#gwrap,#tour,#imgZ") || (e.target.closest("#big") && !e.target.closest("#bigClose")) || e.target.matches("input.inp,textarea,select,input[type=file]")) return;
   const el = e.target.closest("button,.unit,.tool,.vt,.chip,a,summary,label"); if (!el) return;
   const txt = gText(el); if (!txt) return;
   const now = Date.now();
@@ -1983,7 +2032,7 @@ const SEC = {
  asist:["Traducir","Escribe en el cuadro grande o toca 🎙️ Hablar, y te muestro cómo se dice.",["¿Cómo uso mi voz?","¿Qué hago si no tengo internet?"]],
  camera:["Cámara","Toma una foto de un papel o letrero y Corito te lo explica.",["¿Cómo leo un documento con la cámara?"]],
  serv:["Trámites","Guías con dibujos para CURP, Llave MX, acta, INE, predial y agua.",["¿Qué es la CURP?","¿Qué es la Llave MX?"]],
- tram:["Guía del trámite","Toca “Corito me guía a llenarlo” para ir campo por campo.",["¿Cómo lleno un formulario?","¿Qué documentos necesito?"]],
+ tram:["Guía del trámite","Sigue el paso a paso y marca cada paso que termines. Si tienes dudas, pregúntame aquí.",["¿Cómo lleno un formulario?","¿Qué documentos necesito?"]],
  forms:["Formularios","Guarda tus datos una vez y cópialos cuando los pidan.",["¿Se guardan mis datos?","¿Cómo lleno un formulario?"]],
  lugares:["Lugares cercanos","Toca “Usar mi ubicación” para ver sitios cerca de ti.",["¿Cómo encuentro una clínica?"]],
  salud:["Salud","Frases para la consulta, partes del cuerpo y guías de salud.",["¿Qué hago en una emergencia?","¿Cómo le digo al doctor que me duele?"]],
@@ -2003,8 +2052,8 @@ const KB = [
  [/curp/i,"La CURP es una clave de 18 letras y números. Es gratis. En Trámites → CURP te guío paso a paso a conseguirla en gob.mx/curp."],
  [/llave/i,"La Llave MX es tu cuenta gratuita del gobierno para hacer trámites por internet. Mira Trámites → Llave MX."],
  [/\bacta\b/i,"Para tu acta de nacimiento mira Trámites → Acta de nacimiento. Normalmente se descarga con tu CURP."],
- [/\bine\b|credencial/i,"Para la credencial INE se saca cita. Mira Trámites → INE y toca “Corito me guía a llenarlo”."],
- [/formulario|llenar|rellenar/i,"Entra a Trámites, elige tu trámite y toca “Corito me guía a llenarlo”. Te muestro cada campo, qué poner y puedes copiar tus datos guardados."],
+ [/\bine\b|credencial/i,"Para la credencial INE se saca cita. Mira Trámites → INE y sigue el paso a paso."],
+ [/formulario|llenar|rellenar/i,"Entra a Trámites, elige tu trámite y sigue el paso a paso, marcando cada paso que termines. Si no entiendes algún campo, pregúntame aquí."],
  [/cl[ií]nica|centro de salud|hospital|cerca de m[ií]/i,"Entra a Salud → “Centros de salud cerca de ti” y toca “Usar mi ubicación”. Los botones abren el mapa de tu teléfono."],
  [/duele|dolor|fiebre|doctor|m[eé]dic/i,"En Salud → “Frases de salud” hay frases como “Me duele la cabeza”. También puedes señalar el cuerpo en “Partes del cuerpo”. Si es grave, llama al 911."],
  [/borrar|privacidad|se guardan|mis datos/i,"Tus datos se quedan solo en tu teléfono. Para borrarlos: Más → Ajustes → Borrar mis datos."],
@@ -2043,8 +2092,19 @@ const coritoFace = () => $("#corito").innerHTML.replace('viewBox="0 60 900 1150"
   fab.onclick = open; hint.onclick = open; $("#cX").onclick = close; $("#cSend").onclick = () => send();
   $("#cQ").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
   const SRc = window.SpeechRecognition || window.webkitSpeechRecognition;
-  $("#cMic").onclick = () => { if (!SRc) return toast("Tu teléfono no permite dictar aquí"); const r = new SRc(); r.lang = "es-MX";
-    r.onresult = e => { $("#cQ").value = e.results[0][0].transcript; send(); }; r.onerror = () => toast("No te escuché"); toast("Te escucho…"); try { r.start(); } catch(_) {} };
+  let cRec = null, cOn = false;
+  $("#cMic").onclick = () => {
+    if (cOn && cRec) { try { cRec.stop(); } catch(_) {} return; }
+    if (!SRc) return toast("Tu teléfono no permite dictar aquí");
+    try { speechSynthesis.cancel(); if (typeof gStop === "function") gStop(); } catch(_) {}
+    const r = new SRc(), mic = $("#cMic"), q = $("#cQ"); cRec = r; let fin = "";
+    r.lang = "es-MX"; r.interimResults = true; r.maxAlternatives = 1;
+    r.onstart = () => { cOn = true; mic.classList.add("rec"); mic.textContent = "⏹"; q.value = ""; q.placeholder = "Te escucho… habla ahora"; };
+    r.onresult = e => { let txt = ""; for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript; q.value = txt; fin = txt; };
+    r.onerror = e => toast(e.error === "not-allowed" || e.error === "service-not-allowed" ? "Permite el micrófono para hablar" : "No te escuché");
+    r.onend = () => { cOn = false; mic.classList.remove("rec"); mic.textContent = "🎙️"; q.placeholder = "Pregúntame lo que quieras…"; if (fin.trim()) send(); };
+    try { r.start(); } catch(_) { toast("No te escuché"); }
+  };
   const vz = () => { $("#cVz").textContent = CS.mute ? "🔇 Voz" : "🔊 Voz"; $("#cVz").setAttribute("aria-pressed", !CS.mute); };
   try { CS.mute = localStorage.getItem("cora-cmute") === "1"; } catch(e) {} vz();
   $("#cVz").onclick = () => { CS.mute = !CS.mute; try { localStorage.setItem("cora-cmute", CS.mute ? "1" : "0"); } catch(e) {} vz(); toast(CS.mute ? "Corito está en silencio" : "Corito hablará al responder y al cambiar de pantalla"); };
@@ -2061,10 +2121,10 @@ const coritoFace = () => $("#corito").innerHTML.replace('viewBox="0 60 900 1150"
 /* ===== Presentación de Corito (después de la primera pantalla) ===== */
 const INTRO = [
  {an:"an0", em:"👋", nah:"¡Niltze! Nehuatl Corito.", es:"¡Hola! Yo soy Corito.", cap:"Náhuatl de la Huasteca (borrador, sin validar)"},
- {an:"an1", em:"", es:"Te ayudamos a comunicarte", nah:"Tlahtolli", nl:"Timitzpalehuiah ic titlahtoz"},
- {an:"an2", em:"🏥", es:"Te ayudamos a cuidar tu salud", nah:"Pahtiliztli", nl:"Timitzpalehuiah ic ticpiaz cualli pahtiliztli"},
- {an:"an3", em:"🏛️", es:"Te ayudamos a realizar trámites", nah:"Amatl", nl:"Timitzpalehuiah ic ticchihuaz mo-amatl"},
- {an:"an4", em:"💡", es:"Te ayudamos a aprender", nah:"Tlamachtiliztli", nl:"Timitzpalehuiah ic timomachtiz"}];
+ {an:"an1", em:"", es:"Comunícate sin miedo", nah:"Tlahtolli", nl:"Xitlahtoa"},
+ {an:"an2", em:"🏥", es:"Cuida tu salud", nah:"Pahtiliztli", nl:"Xicpia cualli pahtiliztli"},
+ {an:"an3", em:"🏛️", es:"Haz tus trámites fácil", nah:"Amatl", nl:"Xicchihua mo-amatl"},
+ {an:"an4", em:"💡", es:"Aprende a tu ritmo", nah:"Tlamachtiliztli", nl:"Ximomachti"}];
 
 const HAT = '<g transform="rotate(13 465 568)">';
 const ACC = {
@@ -2097,7 +2157,7 @@ function tcAcc(sel){
   o.innerHTML = k ? '<svg viewBox="0 60 900 1150">' + (CAPT[k] || CAPS[k]) + "</svg>" : "";
 }
 let iI = 0, iCb = null;
-mk("intro", `<div><div class="iDog" id="iDog"></div><div id="iBub"></div></div><div><div class="iDots" id="iDots"></div><button class="tool t1" id="iNext" style="width:100%;min-height:56px;border-radius:30px;justify-content:center;align-items:center;font-size:20px">Seguir</button><button class="chip" id="iSkip" style="width:100%;margin-top:10px;border-radius:30px;padding:12px">Omitir</button></div>`);
+mk("intro", `<button class="back topBack" id="iBack" aria-label="Atrás">←</button><div><div class="iDog" id="iDog"></div><div id="iBub"></div></div><div><div class="iDots" id="iDots"></div><button class="tool t1" id="iNext" style="width:100%;min-height:56px;border-radius:30px;justify-content:center;align-items:center;font-size:20px">Seguir</button><button class="chip" id="iSkip" style="width:100%;margin-top:10px;border-radius:30px;padding:12px">Omitir</button></div>`);
 function introSpeak(parts){
   if (!("speechSynthesis" in window)) return; if (typeof gStop === "function") gStop(); speechSynthesis.cancel();
   setTimeout(() => parts.forEach(p => { const u = new SpeechSynthesisUtterance(p); u.lang = "es-MX"; u.rate = S.rate; speechSynthesis.speak(u); }), 150);
@@ -2111,7 +2171,7 @@ function introPaint(){
     : lang === "nah" && x.nl ? `<div class="iBub"><div class="big" style="color:var(--teal)">${x.nl}</div><div class="nahw" style="color:var(--mute);font-size:17px">${x.es}</div><small>Náhuatl (borrador)</small></div>`
     : `<div class="iBub"><div class="big">${x.es}</div><div class="nahw">${x.nah}</div><small>Náhuatl (borrador)</small></div>`;
   $("#iDots").innerHTML = INTRO.map((_, k) => `<i class="${k === iI ? "on" : ""}"></i>`).join("");
-  { const nh = lang === "nah"; $("#iNext").textContent = iI < INTRO.length - 1 ? (nh ? "Niman" : "Seguir") : (nh ? "Xicpehua" : "Comenzar"); $("#iSkip").textContent = nh ? "Xiquixcahua" : "Omitir"; }
+  { const nh = lang === "nah"; $("#iNext").textContent = iI < INTRO.length - 1 ? (nh ? "Niman" : "Seguir") : (nh ? "Xicpehua" : "Comenzar"); $("#iSkip").textContent = nh ? "Xiquixcahua" : "Omitir"; $("#iBack").setAttribute("aria-label", iI === 0 ? (nh ? "Tlahtolli" : "Cambiar idioma") : (nh ? "Achto" : "Atrás")); }
   introSpeak(iI === 0 ? [pron(x.nah), x.es] : (lang === "nah" && x.nl ? [pron(x.nl)] : [x.es]));
 }
 function introEnd(){
@@ -2121,6 +2181,7 @@ function introEnd(){
 }
 $("#iNext").onclick = () => { iI < INTRO.length - 1 ? (iI++, introPaint()) : introEnd(); };
 $("#iSkip").onclick = introEnd;
+$("#iBack").onclick = () => { if (iI > 0) { iI--; introPaint(); } else { try { speechSynthesis.cancel(); } catch(e) {} show("langpick"); } };
 function introThen(cb){ if (localStorage.getItem("cora-intro")) return cb(); iCb = cb; iI = 0; show("intro"); introPaint(); }
 
 function sayThen(text, cb){
@@ -2152,6 +2213,7 @@ try { if (localStorage.getItem("cora-tour")) document.body.classList.add("corito
 show(localStorage.getItem("cora-langset") ? "welcome" : "langpick");
 { const c = $("#corito"); c.onclick = () => { const f = $("#cFab"); if (f) f.click(); }; c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.onclick(); } }; }
 $("#wDog").innerHTML = $("#corito").innerHTML.replace(/<g class="badge">.*?<\/g>/s, "");
+$("#wBack").onclick = () => { try { speechSynthesis.cancel(); } catch(e) {} show("langpick"); };
 $("#wHave").onclick = () => { renderLogin(); show("login"); };
 $("#wGo").onclick = () => introThen(() => { if (localStorage.getItem("cora-sess")) enter(); else { renderLogin(); show("login"); } });
 
