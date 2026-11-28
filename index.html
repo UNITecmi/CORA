@@ -2226,7 +2226,7 @@ function sayThen(text, cb){
 }
 (function(){ const g = document.createElement("button"); g.id = "gear"; g.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>'; g.setAttribute("aria-label","Ajustes"); let busy = false; g.onclick = () => { if (busy) return; busy = true; toast("Ajustes"); sayThen("Ajustes", () => setTimeout(() => { busy = false; g.classList.remove("reading"); show("ajustes"); }, 500)); g.classList.add("reading"); }; document.body.appendChild(g); })();
 function pickLang(l){
-  try { localStorage.setItem("cora-langset", "1"); if (!localStorage.getItem("cora-learn")) learn = l === "nah" ? "es" : "nah"; } catch(e) {}
+  try { localStorage.setItem("cora-langset", "1"); localStorage.setItem("cora-lp1", "1"); if (!localStorage.getItem("cora-learn")) learn = l === "nah" ? "es" : "nah"; } catch(e) {}
   setLang(l);
   const a = $("#ls0"), b = $("#ls1"), c = $("#ls2");
   if (a) a.value = lang; if (b) b.value = dirEsToNah ? "es" : "nah"; if (c) c.value = dirEsToNah ? "nah" : "es";
@@ -2240,7 +2240,7 @@ $("#lpSay").onclick = () => {
   ["¿Qué idioma hablas?", pron("¿Tlen tlahtolli titlahtoa?")].forEach(x => { const u = new SpeechSynthesisUtterance(x); u.lang = "es-MX"; u.rate = S.rate; speechSynthesis.speak(u); });
 };
 try { if (localStorage.getItem("cora-tour")) document.body.classList.add("coritoHome"); } catch(e) {}
-show(localStorage.getItem("cora-langset") ? "welcome" : "langpick");
+show(localStorage.getItem("cora-lp1") ? "welcome" : "langpick"); /* idioma primero, solo la primera vez */
 { const c = $("#corito"); c.onclick = () => { const f = $("#cFab"); if (f) f.click(); }; c.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.onclick(); } }; }
 $("#wDog").innerHTML = $("#corito").innerHTML.replace(/<g class="badge">.*?<\/g>/s, "");
 $("#wBack").onclick = () => { try { speechSynthesis.cancel(); } catch(e) {} show("langpick"); };
